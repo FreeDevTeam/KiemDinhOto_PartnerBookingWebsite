@@ -88,7 +88,8 @@
 }
 
 /* ---------------- BIDV THEME OVERRIDES ---------------- */
-[data-theme='BIDV'] {
+[data-theme='BIDV'],
+[data-theme='VNPT'] {
   .input_paging {
     border: none !important;
     border-radius: 24px !important;

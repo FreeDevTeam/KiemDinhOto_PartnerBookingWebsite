@@ -323,7 +323,8 @@
   }
 }
 
-body[data-theme='BIDV'] {
+body[data-theme='BIDV'],
+body[data-theme='VNPT'] {
   .ReferStation_fixedBottom {
     padding-bottom: calc(18px + env(safe-area-inset-bottom, 0px)) !important;
   }

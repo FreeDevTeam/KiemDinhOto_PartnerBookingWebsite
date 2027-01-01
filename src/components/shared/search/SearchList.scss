@@ -43,7 +43,8 @@
   z-index: 1 !important;
 }
 
-[data-theme='BIDV'] {
+[data-theme='BIDV'],
+[data-theme='VNPT'] {
   .SearchList {
     height: 48px;
     margin-bottom: 8px;
@@ -62,8 +63,8 @@
       align-items: center !important;
 
       background: #ffffff !important;
-      border: 1px solid #d9e7e5 !important;
-      border-radius: 24px !important;
+      border: 1px solid var(--border-color, #d9e7e5) !important;
+      border-radius: var(--search-input-radius, 24px) !important;
       overflow: hidden;
     }
 

@@ -1,0 +1,191 @@
+// =====================================================================
+// THEME VNPT (VNPT Money)
+// Nguồn: docs/design-spec/vnpt-design-spec-rut-gon-cho-developer.html
+// Bật theme: URL param appThemeName=VNPT (hoặc env REACT_APP_THEME_NAME=VNPT) -> App.js gắn body[data-theme='VNPT'].
+// Giao diện mới dùng chung với BIDV: các block [data-theme='BIDV'] đã thêm [data-theme='VNPT'], JS bật theo
+// NEW_UI_THEME_LIST (constants/theme.js). File này khai báo token VNPT và ghi đè chỗ BIDV để cứng font / màu / icon.
+// =====================================================================
+
+[data-theme='VNPT'] {
+  // ---------- 1. Token màu theo design spec ----------
+  --color-primary: #2563eb;
+  --color-primary-hover: #1d4ed8;
+  --color-primary-light: #dbeafe;
+  --color-success: #16a34a;
+  --color-success-bg: #dcfce7;
+  --color-warning: #f59e0b;
+  --color-warning-bg: #fef3c7;
+  --color-danger: #dc2626;
+  --color-danger-bg: #fee2e2;
+  --color-info: #0ea5e9;
+  --color-info-bg: #e0f2fe;
+  --color-white: #ffffff;
+  --color-neutral-50: #f9fafb;
+  --color-neutral-100: #f3f4f6;
+  --color-neutral-200: #e5e7eb;
+  --color-neutral-300: #d1d5db;
+  --color-neutral-400: #9ca3af;
+  --color-neutral-500: #6b7280;
+  --color-neutral-600: #4b5563;
+  --color-neutral-700: #374151;
+  --color-neutral-800: #1f2937;
+  --color-neutral-900: #111827;
+
+  // ---------- 3. Radius, border, shadow, focus ----------
+  --radius-none: 0;
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-2xl: 24px;
+  --radius-full: 9999px;
+  --border-default: 1px solid #e5e7eb;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.06);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 12px 24px rgba(0, 0, 0, 0.12);
+  --focus-ring: 0 0 0 3px rgba(37, 99, 235, 0.25);
+
+  // ---------- 11. Motion ----------
+  --duration-fast: 150ms;
+  --duration-normal: 200ms;
+  --duration-slow: 300ms;
+  --easing-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --easing-enter: cubic-bezier(0, 0, 0.2, 1);
+  --easing-exit: cubic-bezier(0.4, 0, 1, 1);
+
+  // ---------- Map token spec -> biến đang dùng trong source ----------
+  --font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+
+  --primary-color: var(--color-primary);
+  --primary-button-color: var(--color-primary);
+  --primary-button-hover-color: var(--color-primary-hover);
+  --primary-color-soft: var(--color-primary-light);
+  --main-color: var(--color-primary);
+  --brand-primary: var(--color-primary);
+  --linear-gradient-active: var(--color-primary);
+  --linear-gradient-button: var(--color-primary);
+
+  --background-color: var(--color-white);
+  --background-layout: linear-gradient(180deg, #dbeafe 0px, #f9fafb 250px);
+  --background-banner-color: transparent;
+  --header-text-color: var(--color-neutral-900);
+  --text-color: var(--color-neutral-900);
+  --text-primary: var(--color-neutral-900);
+  --text-color-secondary: var(--color-neutral-500);
+  --text-tertiary: var(--color-neutral-400);
+  --helptext-color: var(--color-neutral-500);
+  --title-color: var(--color-neutral-900);
+  --secondary-color: var(--color-neutral-50);
+  --border-color: var(--color-neutral-200);
+  --input-border-color: var(--color-neutral-300);
+  --card-divider-color: var(--color-neutral-200);
+  --hover-color: var(--color-neutral-100);
+  --gray-color: var(--color-neutral-500);
+  --gray-mid-gray: var(--color-neutral-600);
+  --unactive-button-color: var(--color-neutral-300);
+  --error-btn-color: var(--color-danger);
+  --success-btn-color: var(--color-success);
+  --step-line-booking: var(--color-primary);
+  --step-line-booking-opacity30: rgba(37, 99, 235, 0.3);
+  --blue-ribbon: var(--color-primary);
+
+  // Card bo 12px, padding 16px (mục 7)
+  --card-radius: 12px;
+  --card-radius-small: 8px;
+  --card-padding: 16px;
+  --card-margin-y: 12px;
+  --card-shadow: var(--shadow-sm);
+  --card-border-color: var(--color-neutral-200);
+
+  // Input / button cao 40px, bo 8px (mục 5, 6)
+  --input-radius: 8px;
+  --input-radius-small: 8px;
+  --input-height: 40px;
+  --input-padding-x: 12px;
+  --search-input-radius: 8px;
+  --form-item-margin-bottom: 16px;
+  --button-radius: 8px;
+}
+
+body[data-theme='VNPT'] {
+  font-family: var(--font-family) !important;
+
+  // Các chỗ BIDV để cứng font Plus Jakarta Sans
+  .login__button.df,
+  .custom-df-btn,
+  .login__button.df.ant-btn span,
+  .custom-df-btn.ant-btn span,
+  .base-bottom-sheet,
+  .base-bottom-sheet .bottom-sheet-title,
+  .bottom-sheet-select-wrapper,
+  .bottom-sheet-select-wrapper * {
+    font-family: var(--font-family) !important;
+  }
+
+  .login__button.df.ant-btn span,
+  .custom-df-btn.ant-btn span {
+    font-size: 14px !important;
+  }
+
+  .base-bottom-sheet .bottom-sheet-title {
+    color: var(--color-neutral-900) !important;
+    line-height: 26px !important;
+  }
+
+  // Bottom sheet bo trên 16px, max-height 90vh (mục 10)
+  .base-bottom-sheet .ant-drawer-content {
+    border-radius: 16px 16px 0 0;
+  }
+
+  .base-bottom-sheet .ant-drawer-content-wrapper {
+    max-height: 90vh;
+  }
+
+  // Icon mũi tên select: bản màu VNPT thay cho icon xanh BIDV
+  .ant-select .ant-select-arrow .anticon-down::after {
+    background-image: url('../icons/VNPT/arrow-bottom.svg') !important;
+  }
+
+  // Button (mục 5)
+  .ant-btn-primary:not([disabled]):hover,
+  .ant-btn-primary:not([disabled]):focus {
+    background: var(--color-primary-hover);
+    border-color: var(--color-primary-hover);
+  }
+
+  .ant-btn[disabled] {
+    opacity: 0.5;
+  }
+
+  // Focus ring (mục 13)
+  .ant-btn:focus-visible,
+  .ant-input:focus,
+  .ant-input-focused,
+  .ant-select-focused .ant-select-selector,
+  .ant-picker-focused {
+    border-color: var(--color-primary) !important;
+    box-shadow: var(--focus-ring) !important;
+  }
+
+  .ant-form-item-explain-error {
+    color: var(--color-danger);
+    font-size: 12px;
+    line-height: 18px;
+  }
+
+  .ant-modal-mask {
+    background-color: rgba(17, 24, 39, 0.45);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}

@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { Modal, Button } from 'antd'
 import './index.scss'
+import { isNewUITheme } from '../../constants/theme'
 import BasicAlertPopup from '../../components/BasicComponent/BasicAlertPopup'
 
 /**
@@ -28,11 +29,11 @@ const PopupMessage = (props) => {
     status = ''
   } = props
 
-  // NOTE: Theme BIDV sử dụng giao diện popup kiểu mới (BasicAlertPopup)
+  // NOTE: Theme BIDV, VNPT (NEW_UI_THEME_LIST) sử dụng giao diện popup kiểu mới (BasicAlertPopup)
   // Các theme khác tạm thời vẫn dùng Modal cũ để tránh ảnh hưởng giao diện hiện tại
-  const isBIDV = document.body.getAttribute('data-theme') === 'BIDV'
+  const isNewUI = isNewUITheme(document.body.getAttribute('data-theme'))
 
-  if (isBIDV && status) {
+  if (isNewUI && status) {
     const title = type ? type : (status === 'success' ? 'Thành công' : (status === 'info' ? 'Hướng dẫn' : 'Thất bại'))
     return (
       <BasicAlertPopup

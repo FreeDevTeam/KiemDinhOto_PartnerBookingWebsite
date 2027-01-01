@@ -223,7 +223,8 @@
   }
 }
 
-body[data-theme='BIDV'] {
+body[data-theme='BIDV'],
+body[data-theme='VNPT'] {
   .title-homelayout {
     color: var(--primary-color) !important;
     font-weight: 600 !important;

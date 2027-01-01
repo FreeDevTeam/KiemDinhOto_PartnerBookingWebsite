@@ -150,7 +150,8 @@
 }
 
 /* ---------------- BIDV THEME OVERRIDES ---------------- */
-[data-theme='BIDV'] {
+[data-theme='BIDV'],
+[data-theme='VNPT'] {
   .detail-sche {
     background: transparent !important;
     padding: var(--card-margin-y) var(--screen-padding-x) !important;

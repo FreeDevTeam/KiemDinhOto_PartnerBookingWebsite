@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react'
 import './index.scss'
 import { Tag, Row, message, Button, Modal, Spin, Pagination, Empty, Radio, Space, Input } from 'antd'
 import { VEHICLE_SUB_TYPE, VIHCLE_TYPES, SCHEDULE_STATUS, CUSTOMER_RECEIPT_STATUS, CUSTOMER_RECEIPT_STATUS_TO_TEXT, PAYMENT_OBJECT, SCHEDULE_STATUS_3_0 } from '../../constants/global'
+import { isNewUITheme } from '../../constants/theme'
 import _ from 'lodash'
 import { changeTime } from '../../helper/changeTime'
 import { useHistory } from 'react-router-dom'
@@ -37,7 +38,7 @@ const BookingDetail = ({
   const urlParams = new URLSearchParams(window.location.search);
   const scheduleHash = localStorage.getItem('schedulehash') || urlParams.get('schedulehash');
   const { appThemeName, isHeaderMiniApp, isWebView } = useAppParamsContext() || {};
-  const isBIDV = appThemeName?.toUpperCase() === 'BIDV';
+  const isNewUI = isNewUITheme(appThemeName); // BIDV, VNPT... (constants/theme)
   let apiKey = CheckApiKey()
   if (apiKey) {
     localStorage.setItem('apiKey', apiKey);
@@ -175,19 +176,19 @@ const BookingDetail = ({
     if (scheduleInformation?.CustomerScheduleStatus === 20 || scheduleInformation?.CustomerScheduleStatus === 30) return null;
     
     const buttons = (
-      <div className="w-100 d-flex justify-content-center" style={{gap: isBIDV ? "12px" : "2em"}}>
+      <div className="w-100 d-flex justify-content-center" style={{gap: isNewUI ? "12px" : "2em"}}>
         {scheduleInformation?.confirmStatus === 0 ? (
           <>
             {!isWebView && (
-              <Button className={`d-flex justify-content-center align-items-center custom-font-btn ${isBIDV ? 'btn-bidv' : ''}`} type="primary" 
+              <Button className={`d-flex justify-content-center align-items-center custom-font-btn ${isNewUI ? 'btn-bidv' : ''}`} type="primary" 
                 onClick={() => history.push({ pathname: `/booking-update/${scheduleInformation?.customerScheduleId}`, state: { data: scheduleInformation } })}
-                size="large" style={{width: '100%', padding: '20px', borderRadius:'6px', marginTop: isBIDV ? 0 : '30px'}}>
+                size="large" style={{width: '100%', padding: '20px', borderRadius:'6px', marginTop: isNewUI ? 0 : '30px'}}>
                 Sửa
               </Button>
             )}
-            <Button className={`d-flex justify-content-center align-items-center custom-font-btn ${isBIDV ? 'btn-bidv-cancel' : ''}`} type="primary" 
-              onClick={() => isBIDV ? setIsBottomSheetOpen(true) : setIsModal(true)} 
-              size="large" style={{width: '100%', padding: '20px', borderRadius:'6px', marginTop: isBIDV ? 0 : '30px', backgroundColor: isBIDV ? undefined : "var(--gray-mid-gray)!important"}}>
+            <Button className={`d-flex justify-content-center align-items-center custom-font-btn ${isNewUI ? 'btn-bidv-cancel' : ''}`} type="primary" 
+              onClick={() => isNewUI ? setIsBottomSheetOpen(true) : setIsModal(true)} 
+              size="large" style={{width: '100%', padding: '20px', borderRadius:'6px', marginTop: isNewUI ? 0 : '30px', backgroundColor: isNewUI ? undefined : "var(--gray-mid-gray)!important"}}>
               Hủy lịch hẹn
             </Button>
           </>
@@ -195,14 +196,14 @@ const BookingDetail = ({
       </div>
     );
     
-    return isBIDV ? <div id="fixed_bottom" className='position-relative'><FixedBottom elementPaddingBottom="fixed_bottom">{buttons}</FixedBottom></div> : buttons;
+    return isNewUI ? <div id="fixed_bottom" className='position-relative'><FixedBottom elementPaddingBottom="fixed_bottom">{buttons}</FixedBottom></div> : buttons;
   };
 
   return (
     <>
       {isHeaderMiniApp && isHeader && <Header title="Thông tin lịch hẹn" onBack={() => history.length > 1 ? history.goBack() : history.push('/')} />}
       <div id="booking-detail-app" className="detail-sche" style={{ maxWidth: 600, margin: 'auto' }}>
-        {!isBIDV ? (
+        {!isNewUI ? (
           <>
           {isHeader && <div className="heads" style={{borderRadius:'30px 30px 0 0',padding:''}}>
             Thông tin lịch hẹn
@@ -481,7 +482,7 @@ const BookingDetail = ({
       {/* Nội dung form hủy lịch - dùng chung cho cả Modal và BottomSheet */}
       {(() => {
         const cancelFormContent = (
-          <div className={isBIDV ? 'cancel-form-content' : ''}>
+          <div className={isNewUI ? 'cancel-form-content' : ''}>
             <strong style={{ display: 'block', marginBottom: 'var(--item-gap, 12px)' }}>Lý do huỷ lịch:</strong>
             <div className="box-form">
               <Radio.Group
@@ -515,7 +516,7 @@ const BookingDetail = ({
               {vali && <p className="validate_text text-danger">Vui lòng nhập/chọn lý do bạn muốn hủy lịch</p>}
             </div>
             <Button
-              className={`login__button df custom-default-btn custom-font-btn ${isBIDV ? 'btn-bidv' : ''}`}
+              className={`login__button df custom-default-btn custom-font-btn ${isNewUI ? 'btn-bidv' : ''}`}
               style={{ marginTop: 25 }}
               onClick={() => handleCheck(customerScheduleId)}
               type="primary"
@@ -526,7 +527,7 @@ const BookingDetail = ({
           </div>
         )
 
-        if (isBIDV) {
+        if (isNewUI) {
           return (
             <BaseBottomSheet
               isOpen={isBottomSheetOpen}
