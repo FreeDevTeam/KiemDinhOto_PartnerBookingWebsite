@@ -14,7 +14,8 @@
   }
 }
 
-body[data-theme='BIDV'] {
+body[data-theme='BIDV'],
+body[data-theme='VNPT'] {
   .FixedBottom {
     padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px)) !important;
   }

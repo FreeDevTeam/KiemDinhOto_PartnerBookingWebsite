@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Design Spec rút gọn cho Developer</title>
+  <style>
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.5;
+      color: #111827;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 24px;
+      background: #fff;
+    }
+    h1 { border-bottom: 3px solid #2563EB; padding-bottom: 10px; }
+    h2 {
+      margin-top: 30px;
+      border-left: 5px solid #2563EB;
+      padding-left: 10px;
+      font-size: 22px;
+    }
+    h3 { margin-top: 20px; font-size: 17px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 18px;
+      font-size: 13.5px;
+    }
+    th, td {
+      border: 1px solid #E5E7EB;
+      padding: 7px 9px;
+      vertical-align: top;
+      text-align: left;
+    }
+    th { background: #F3F4F6; font-weight: 700; }
+    code {
+      background: #F3F4F6;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 12.5px;
+    }
+    .note {
+      background: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      padding: 10px 12px;
+      border-radius: 8px;
+      margin: 14px 0;
+    }
+    ul { padding-left: 20px; }
+    li { margin-bottom: 4px; }
+  </style>
+</head>
+<body>
+
+  <h1>Design Spec rút gọn cho Developer</h1>
+
+  <div class="note">
+    <strong>Cách đọc:</strong> Tài liệu gốc dùng hình ảnh minh họa; bản này thay hình bằng mô tả text.
+    Dev bám theo token + bảng component bên dưới. Các giá trị màu / kích thước / motion là token chuẩn hóa;
+    nếu file thiết kế gốc có token chính thức khác thì ưu tiên token gốc.
+  </div>
+
+  <h2>1. Token màu</h2>
+  <table>
+    <tr><th>Token</th><th>Hex</th><th>Dùng cho</th></tr>
+    <tr><td>--color-primary</td><td>#2563EB</td><td>Nút chính, link, active, focus ring</td></tr>
+    <tr><td>--color-primary-hover</td><td>#1D4ED8</td><td>Hover nút primary / link</td></tr>
+    <tr><td>--color-primary-light</td><td>#DBEAFE</td><td>Nền nhấn nhẹ, selected row</td></tr>
+    <tr><td>--color-success</td><td>#16A34A</td><td>Thành công</td></tr>
+    <tr><td>--color-success-bg</td><td>#DCFCE7</td><td>Nền alert / badge success</td></tr>
+    <tr><td>--color-warning</td><td>#F59E0B</td><td>Cảnh báo</td></tr>
+    <tr><td>--color-warning-bg</td><td>#FEF3C7</td><td>Nền alert / badge warning</td></tr>
+    <tr><td>--color-danger</td><td>#DC2626</td><td>Lỗi, nút xóa, hành động nguy hiểm</td></tr>
+    <tr><td>--color-danger-bg</td><td>#FEE2E2</td><td>Nền alert / badge danger</td></tr>
+    <tr><td>--color-info</td><td>#0EA5E9</td><td>Thông tin</td></tr>
+    <tr><td>--color-info-bg</td><td>#E0F2FE</td><td>Nền alert / badge info</td></tr>
+    <tr><td>--color-white</td><td>#FFFFFF</td><td>Nền chính</td></tr>
+    <tr><td>--color-neutral-50</td><td>#F9FAFB</td><td>Nền subtle, header bảng</td></tr>
+    <tr><td>--color-neutral-100</td><td>#F3F4F6</td><td>Nền disabled, skeleton</td></tr>
+    <tr><td>--color-neutral-200</td><td>#E5E7EB</td><td>Viền mặc định</td></tr>
+    <tr><td>--color-neutral-300</td><td>#D1D5DB</td><td>Viền input / divider đậm hơn</td></tr>
+    <tr><td>--color-neutral-400</td><td>#9CA3AF</td><td>Icon disabled, placeholder</td></tr>
+    <tr><td>--color-neutral-500</td><td>#6B7280</td><td>Text phụ / muted</td></tr>
+    <tr><td>--color-neutral-600</td><td>#4B5563</td><td>Text phụ đậm</td></tr>
+    <tr><td>--color-neutral-700</td><td>#374151</td><td>Text trên nền nhạt</td></tr>
+    <tr><td>--color-neutral-800</td><td>#1F2937</td><td>Tiêu đề phụ</td></tr>
+    <tr><td>--color-neutral-900</td><td>#111827</td><td>Text chính / tiêu đề</td></tr>
+  </table>
+
+  <p><strong>Quy tắc:</strong> không dùng màu ngoài token; không chỉ dùng màu để báo trạng thái; text trên nền màu phải đạt tương phản WCAG AA.</p>
+
+  <h2>2. Typography</h2>
+  <table>
+    <tr><th>Style</th><th>Size / line-height</th><th>Weight</th><th>Dùng cho</th></tr>
+    <tr><td>H1</td><td>28 / 36</td><td>700</td><td>Tiêu đề trang</td></tr>
+    <tr><td>H2</td><td>22 / 30</td><td>700</td><td>Tiêu đề khu vực</td></tr>
+    <tr><td>H3</td><td>18 / 26</td><td>600</td><td>Tiêu đề card / nhóm form</td></tr>
+    <tr><td>Body</td><td>14 / 22</td><td>400</td><td>Nội dung chính</td></tr>
+    <tr><td>Label</td><td>13 / 18</td><td>600</td><td>Nhãn form, nhãn nút</td></tr>
+    <tr><td>Caption / Helper</td><td>12 / 18</td><td>400</td><td>Helper text, metadata, lỗi</td></tr>
+  </table>
+
+  <p>Font: sans-serif hệ thống. Không tự thêm cấp chữ ngoài thang.</p>
+
+  <h2>3. Spacing, radius, border, shadow</h2>
+  <table>
+    <tr><th>Nhóm</th><th>Token</th><th>Giá trị</th></tr>
+    <tr><td>Spacing</td><td>4 / 8 / 12 / 16 / 24 / 32 / 48</td><td>Dùng bội số 4/8; gap trong nhóm nhỏ hơn gap giữa nhóm</td></tr>
+    <tr><td>Radius</td><td>none / xs / sm / md / lg / xl / 2xl / full</td><td>0 / 2 / 4 / 8 / 12 / 16 / 24 / 9999px</td></tr>
+    <tr><td>Border</td><td>--border-default</td><td>1px solid #E5E7EB</td></tr>
+    <tr><td>Shadow sm</td><td>--shadow-sm</td><td>0 1px 2px rgba(0,0,0,.06)</td></tr>
+    <tr><td>Shadow md</td><td>--shadow-md</td><td>0 4px 12px rgba(0,0,0,.08)</td></tr>
+    <tr><td>Shadow lg</td><td>--shadow-lg</td><td>0 12px 24px rgba(0,0,0,.12)</td></tr>
+    <tr><td>Focus ring</td><td>--focus-ring</td><td>0 0 0 3px rgba(37,99,235,.25)</td></tr>
+  </table>
+
+  <h3>Radius theo component</h3>
+  <table>
+    <tr><th>Component</th><th>Radius</th></tr>
+    <tr><td>Button / input / select / textarea</td><td>8px</td></tr>
+    <tr><td>Card</td><td>12px</td></tr>
+    <tr><td>Modal / popover</td><td>16px / 12px</td></tr>
+    <tr><td>Toast / tooltip / dropdown</td><td>8px</td></tr>
+    <tr><td>Badge / tag</td><td>full hoặc 8px</td></tr>
+    <tr><td>Avatar</td><td>full</td></tr>
+    <tr><td>Checkbox / radio</td><td>4px / full</td></tr>
+    <tr><td>Bottom sheet</td><td>16px bo trên</td></tr>
+  </table>
+
+  <h2>4. Breakpoint và layout</h2>
+  <table>
+    <tr><th>Thiết bị</th><th>Breakpoint</th><th>Quy tắc</th></tr>
+    <tr><td>Mobile</td><td>&lt; 768px</td><td>1 cột; vùng chạm tối thiểu 44px; không cuộn ngang</td></tr>
+    <tr><td>Tablet</td><td>768–1023px</td><td>2 cột hoặc grid linh hoạt</td></tr>
+    <tr><td>Desktop</td><td>≥ 1024px</td><td>Grid 12 cột; sidebar + content rõ ràng</td></tr>
+  </table>
+
+  <h2>5. Button</h2>
+  <table>
+    <tr><th>Size</th><th>Height</th><th>Padding ngang</th><th>Font</th><th>Icon</th></tr>
+    <tr><td>sm</td><td>32px</td><td>12px</td><td>13px / 600</td><td>16px</td></tr>
+    <tr><td>md</td><td>40px</td><td>16px</td><td>14px / 600</td><td>18px</td></tr>
+    <tr><td>lg</td><td>48px</td><td>20px</td><td>15px / 600</td><td>20px</td></tr>
+  </table>
+
+  <table>
+    <tr><th>Loại</th><th>Mô tả</th></tr>
+    <tr><td>Primary</td><td>Nền #2563EB, chữ trắng; hover #1D4ED8</td></tr>
+    <tr><td>Secondary</td><td>Nền trắng, viền #D1D5DB, chữ #111827</td></tr>
+    <tr><td>Ghost / Text</td><td>Không nền, chữ primary; hover nền #F3F4F6</td></tr>
+    <tr><td>Danger</td><td>Nền #DC2626, chữ trắng</td></tr>
+    <tr><td>Icon button</td><td>Vuông 32/40/48px; cần aria-label hoặc tooltip</td></tr>
+  </table>
+
+  <p><strong>State:</strong> default → hover → active → focus ring → disabled (opacity ~0.5, không click) → loading (spinner 16px, disable click). Gap icon-text: 8px.</p>
+
+  <h2>6. Form controls</h2>
+  <table>
+    <tr><th>Control</th><th>Spec</th></tr>
+    <tr><td>Text input</td><td>Cao 40px; padding 0 12px; radius 8px; border 1px #D1D5DB; focus border primary + focus ring; disabled nền #F3F4F6</td></tr>
+    <tr><td>Textarea</td><td>Min-height 96px; padding 10px 12px; cùng style input</td></tr>
+    <tr><td>Select</td><td>Cao 40px; giống input; có icon chevron 16px bên phải</td></tr>
+    <tr><td>Search</td><td>Giống input; icon search 16px bên trái; padding-left 36px; nút clear khi có value</td></tr>
+    <tr><td>Checkbox</td><td>18×18px; radius 4px; gap label 8px</td></tr>
+    <tr><td>Radio</td><td>18×18px; hình tròn; gap label 8px</td></tr>
+    <tr><td>Switch</td><td>40×24px; thumb 20px; trạng thái on dùng primary</td></tr>
+  </table>
+
+  <p><strong>Cấu trúc field:</strong> label (13px/600) → control → helper text (12px, #6B7280) → error text (12px, #DC2626). Khoảng cách dọc 4–6px. Bắt buộc: dấu * cạnh label. Lỗi: viền danger + text mô tả lỗi, không chỉ đổi màu viền.</p>
+
+  <h2>7. Card, badge, avatar, alert</h2>
+  <table>
+    <tr><th>Component</th><th>Spec</th></tr>
+    <tr><td>Card</td><td>Nền trắng; border 1px #E5E7EB; radius 12px; padding 16–20px; title 16px/600; body 14px; footer gap 12px</td></tr>
+    <tr><td>Badge / Tag</td><td>Cao 20–24px; padding 4px 8px; font 12px/600; radius full hoặc 8px; màu theo semantic</td></tr>
+    <tr><td>Avatar</td><td>32/40/48px; radius full; fallback chữ cái đầu trên nền neutral</td></tr>
+    <tr><td>Alert inline</td><td>Padding 12px; radius 8px; nền semantic-bg; icon 16px; text 13–14px</td></tr>
+  </table>
+
+  <h2>8. Table</h2>
+  <table>
+    <tr><th>Phần</th><th>Spec</th></tr>
+    <tr><td>Wrapper</td><td>Border 1px #E5E7EB; radius 12px; overflow hidden / scroll ngang trên mobile</td></tr>
+    <tr><td>Header</td><td>Cao 44px; nền #F9FAFB; font 13px/600; padding 12px</td></tr>
+    <tr><td>Row</td><td>Cao 48px; border-bottom 1px #E5E7EB; hover nền #F9FAFB; selected nền #DBEAFE</td></tr>
+    <tr><td>Cell</td><td>Padding 12px; text 14px; căn trái mặc định; số / action có thể căn phải</td></tr>
+    <tr><td>Sort</td><td>Icon 16px cạnh tiêu đề cột; có trạng thái asc / desc</td></tr>
+    <tr><td>Action</td><td>Icon button 32px hoặc menu “thêm”; không nhồi quá nhiều nút</td></tr>
+    <tr><td>State</td><td>loading skeleton; empty có icon + text + action; error có text + retry</td></tr>
+    <tr><td>Pagination</td><td>Nút 32px; hiển thị trang hiện tại / tổng; disabled ở đầu / cuối</td></tr>
+  </table>
+
+  <h2>9. Modal / Dialog</h2>
+  <table>
+    <tr><th>Phần</th><th>Spec</th></tr>
+    <tr><td>Overlay</td><td>rgba(17,24,39,.45); z-index 999</td></tr>
+    <tr><td>Panel</td><td>Nền trắng; radius 16px; shadow lg; max-width 560px (sm 420, lg 720); padding 20–24px</td></tr>
+    <tr><td>Header</td><td>Title 18px/600; nút đóng 32px góc phải; gap 12px</td></tr>
+    <tr><td>Body</td><td>Text 14px; gap 16px; scroll nếu nội dung dài</td></tr>
+    <tr><td>Footer</td><td>Căn phải; gap 8px; nút chính bên phải, hủy bên trái</td></tr>
+    <tr><td>Mobile</td><td>Gần full width margin 16px hoặc bottom sheet radius trên 16px</td></tr>
+    <tr><td>Behavior</td><td>Focus trap; Esc đóng; click overlay đóng nếu không phải confirm; z-index 1000</td></tr>
+  </table>
+
+  <h2>10. Popup / Tooltip / Dropdown / Toast / Context menu</h2>
+  <table>
+    <tr><th>Loại</th><th>Vị trí mặc định</th><th>Spec</th></tr>
+    <tr><td>Tooltip</td><td>Trên hoặc dưới trigger; tự lật trái/phải nếu thiếu chỗ</td><td>Offset 8px; arrow 8px; max-width 240px; nền #111827; chữ trắng 12px; radius 8px; padding 8px 10px; z-index 1100</td></tr>
+    <tr><td>Dropdown / Select menu</td><td>Dưới trigger, căn trái; tự lật lên nếu thiếu chỗ</td><td>Offset 4–8px; min-width bằng trigger; max-height 320px; scroll; radius 8px; shadow md; z-index 1050</td></tr>
+    <tr><td>Popover</td><td>Theo hướng chỉ định; mặc định dưới trigger</td><td>Offset 8px; radius 12px; shadow md; max-width 320px; z-index 1050</td></tr>
+    <tr><td>Toast</td><td>Desktop: top-right hoặc bottom-right; Mobile: top-center hoặc bottom-center</td><td>Stack dọc gap 8px; max-width 360px; radius 8px; padding 12px 14px; auto hide 4s; có nút đóng; z-index 1200</td></tr>
+    <tr><td>Context menu</td><td>Tại vị trí con trỏ / điểm chạm; tự dịch trong viewport</td><td>Offset 4px; max-width 240px; radius 8px; shadow md; z-index 1300</td></tr>
+    <tr><td>Bottom sheet</td><td>Dính đáy màn hình</td><td>Radius trên 16px; max-height 90vh; handle 40×4px; z-index 1000</td></tr>
+  </table>
+
+  <p><strong>Quy tắc popup:</strong> luôn neo trigger; không che trigger và hành động chính; tự lật nếu tràn viewport; đóng bằng click ngoài / Esc / nút đóng; modal cần focus trap; toast không chồng modal.</p>
+
+  <h2>11. Motion / Animation</h2>
+  <table>
+    <tr><th>Token</th><th>Giá trị</th><th>Dùng cho</th></tr>
+    <tr><td>duration-fast</td><td>150ms</td><td>Hover, focus, tooltip</td></tr>
+    <tr><td>duration-normal</td><td>200ms</td><td>Dropdown, toast, button state</td></tr>
+    <tr><td>duration-slow</td><td>300ms</td><td>Modal, drawer, bottom sheet, accordion</td></tr>
+    <tr><td>easing-standard</td><td>cubic-bezier(0.4, 0, 0.2, 1)</td><td>Đa số chuyển động</td></tr>
+    <tr><td>easing-enter</td><td>cubic-bezier(0, 0, 0.2, 1)</td><td>Phần tử xuất hiện</td></tr>
+    <tr><td>easing-exit</td><td>cubic-bezier(0.4, 0, 1, 1)</td><td>Phần tử biến mất</td></tr>
+  </table>
+
+  <p><strong>Kiểu chuyển động:</strong> fade cho tooltip/toast/overlay; slide nhẹ cho dropdown/bottom sheet; scale 95%→100% cho modal/popover; collapse/expand cho accordion. Ưu tiên <code>transform</code> và <code>opacity</code>. Tôn trọng <code>prefers-reduced-motion: reduce</code>.</p>
+
+  <h2>12. State bắt buộc cho component dữ liệu</h2>
+  <table>
+    <tr><th>State</th><th>Mô tả</th></tr>
+    <tr><td>Loading</td><td>Skeleton hoặc spinner; không làm layout nhảy</td></tr>
+    <tr><td>Empty</td><td>Icon 48px + text + action nếu cần</td></tr>
+    <tr><td>Error</td><td>Text lỗi + nút retry nếu phù hợp</td></tr>
+    <tr><td>Success</td><td>Toast / alert semantic success</td></tr>
+    <tr><td>Disabled</td><td>Giảm tương phản, không cho thao tác</td></tr>
+    <tr><td>Selected / Active</td><td>Nổi bật bằng nền primary-light hoặc viền primary</td></tr>
+  </table>
+
+  <h2>13. Accessibility tối thiểu</h2>
+  <ul>
+    <li>Tương phản text 4.5:1; UI / text lớn 3:1.</li>
+    <li>Focus state nhìn thấy rõ; không bỏ outline nếu không thay bằng focus ring.</li>
+    <li>Input có label; icon button có aria-label / tooltip.</li>
+    <li>Không chỉ dùng màu để báo lỗi / trạng thái.</li>
+    <li>Modal giữ focus bên trong; Esc đóng; thứ tự tab hợp lý.</li>
+    <li>Tôn trọng reduced motion.</li>
+  </ul>
+
+  <h2>14. Checklist nghiệm thu nhanh</h2>
+  <ol>
+    <li>Đúng token màu, typography, spacing, radius, shadow.</li>
+    <li>Button đủ state: default / hover / active / focus / disabled / loading.</li>
+    <li>Input có label, helper, error; lỗi có text mô tả.</li>
+    <li>Table có loading / empty / error / selected / sort.</li>
+    <li>Modal có overlay, header, body, footer, close, focus trap.</li>
+    <li>Popup đúng vị trí, offset, tự lật, không tràn viewport.</li>
+    <li>Motion đúng duration/easing, có reduced motion.</li>
+    <li>Mobile không cuộn ngang; vùng chạm ≥ 44px.</li>
+    <li>Focus ring và tương phản đạt yêu cầu.</li>
+  </ol>
+
+</body>
+</html>

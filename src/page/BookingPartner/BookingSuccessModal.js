@@ -1,6 +1,7 @@
 import { Modal, Button } from 'antd'
 import { ReactComponent as SuccessIcon } from './../../assets/icons/success.svg'
 import './index.scss'
+import { isNewUITheme } from '../../constants/theme'
 import { SCHEDULE_TYPE } from '../../constants/serviceOption'
 import { useAppParamsContext } from '../../context/AppParamsContext'
 import { useEffect } from 'react'
@@ -41,11 +42,11 @@ const BookingSuccess = ({ isModalOpen, onClose,setTabKey,setIsModalOpen,schedule
     onClose()
   }
 
-  // NOTE: Theme BIDV sử dụng giao diện popup kiểu mới (BasicAlertPopup)
+  // NOTE: Theme BIDV, VNPT (NEW_UI_THEME_LIST) sử dụng giao diện popup kiểu mới (BasicAlertPopup)
   // Các theme khác tạm thời vẫn dùng Modal cũ để tránh ảnh hưởng giao diện hiện tại
-  const isBIDV = document.body.getAttribute('data-theme') === 'BIDV'
+  const isNewUI = isNewUITheme(document.body.getAttribute('data-theme'))
 
-  if (isBIDV) {
+  if (isNewUI) {
     const extraContent = isConsultantType && !(isWebView) ? (
       <>
         <p style={{ margin: '15px 0' }}>

@@ -29,6 +29,7 @@ import {
 } from '../../constants/global'
 import BookingService, { fetchFullMetadataWithCache, fetchMetadataWithCache } from '../../services/addBookingService'
 import { DATE_DISPLAY_FORMAT } from '../../constants/dateFormats'
+import { isNewUITheme } from '../../constants/theme'
 
 import BookingDatePicker from '../../components/BookingDatePicker'
 import BookingHoursPicker from '../../components/BookingHoursPicker'
@@ -67,8 +68,8 @@ const renderStationServiceLabel = (serviceName, servicePrice) => {
   )
 }
 
-const CustomSelect = ({ isBidvTheme, ...props }) => {
-  if (isBidvTheme) {
+const CustomSelect = ({ isNewUI, ...props }) => {
+  if (isNewUI) {
     return <BottomSheetSelect {...props} />
   }
   return <SelectAntd {...props} />
@@ -138,7 +139,7 @@ function BookingPartnerForm({ form, setTabKey, zaloUserName, zaloUserPhone, gtel
   const [dataBookingParam, setDataBookingParam] = useState({})
   const [isInitLoading, setIsInitLoading] = useState(true)
   const { sdkToken, appThemeName } = useAppParamsContext() || {}
-  const isBidvTheme = appThemeName === 'BIDV'
+  const isNewUI = isNewUITheme(appThemeName) // BIDV, VNPT... (constants/theme)
 
   // state của các modal hiển thị thông báo
   const [isModalOpen, setIsModalOpen] = useState(false)
@@ -1673,7 +1674,7 @@ function BookingPartnerForm({ form, setTabKey, zaloUserName, zaloUserPhone, gtel
               ]}
               hidden={String(dataBookingParam?.visible_scheduleType) === 'false'}
             >
-              <CustomSelect isBidvTheme={isBidvTheme}
+              <CustomSelect isNewUI={isNewUI}
                 defaultValue={dataBookingParam?.scheduleType || optionServiceType[0]?.value}
                 className="cs-select ant-custom booking-input"
                 isSearchable={true}
@@ -1711,7 +1712,7 @@ function BookingPartnerForm({ form, setTabKey, zaloUserName, zaloUserPhone, gtel
                     message: 'Vui lòng chọn dịch vụ'
                   }
                 ]}>
-                <CustomSelect isBidvTheme={isBidvTheme}
+                <CustomSelect isNewUI={isNewUI}
                   className="cs-select ant-custom booking-input"
                   isSearchable={true}
                   allowClear
@@ -1766,7 +1767,7 @@ function BookingPartnerForm({ form, setTabKey, zaloUserName, zaloUserPhone, gtel
                   message: 'Vui lòng chọn màu biển số'
                 }
               ]}>
-              <CustomSelect isBidvTheme={isBidvTheme}
+              <CustomSelect isNewUI={isNewUI}
                 defaultValue={dataBookingParam?.licensePlateColor || licensePlateColorList[0]?.value}
                 className="cs-select ant-custom booking-input"
                 isSearchable={false}
@@ -1795,7 +1796,7 @@ function BookingPartnerForm({ form, setTabKey, zaloUserName, zaloUserPhone, gtel
                         message: 'Vui lòng nhập'
                       }
                     ]}>
-                    <CustomSelect isBidvTheme={isBidvTheme}
+                    <CustomSelect isNewUI={isNewUI}
                       className="cs-select ant-custom booking-input"
                       options={VEHICLE_SUB_TYPE}
                       defaultValue={dataBookingParam?.vehicleSubType || VEHICLE_SUB_TYPE[0]?.value}
@@ -1830,7 +1831,7 @@ function BookingPartnerForm({ form, setTabKey, zaloUserName, zaloUserPhone, gtel
                         message: 'Vui lòng chọn phân loại'
                       }
                     ]}>
-                    <CustomSelect isBidvTheme={isBidvTheme}
+                    <CustomSelect isNewUI={isNewUI}
                       className="cs-select ant-custom booking-input"
                       options={vehicleSubCategoryOptions}
                       defaultValue={dataBookingParam?.vehicleSubCategory || vehicleSubCategoryOptions[0]?.value}
@@ -1902,7 +1903,7 @@ function BookingPartnerForm({ form, setTabKey, zaloUserName, zaloUserPhone, gtel
                     message: 'Vui lòng chọn khu vực'
                   }
                 ]}>
-                <CustomSelect isBidvTheme={isBidvTheme}
+                <CustomSelect isNewUI={isNewUI}
                   className="cs-select ant-custom booking-input"
                   showSearch
                   loading={isStationAreaLoading}
@@ -1940,7 +1941,7 @@ function BookingPartnerForm({ form, setTabKey, zaloUserName, zaloUserPhone, gtel
                   }
                 ]}
                 hidden={dataBookingParam?.visible_StationType !== true}>
-                <CustomSelect isBidvTheme={isBidvTheme}
+                <CustomSelect isNewUI={isNewUI}
                   className="cs-select ant-custom booking-input"
                   placeholder="Vui lòng chọn loại trung tâm"
                   options={stationTypeOptions}
@@ -1975,7 +1976,7 @@ function BookingPartnerForm({ form, setTabKey, zaloUserName, zaloUserPhone, gtel
                   }
                 ]}
                 hidden={dataBookingParam?.visible_StationsCode === false}>
-                <CustomSelect isBidvTheme={isBidvTheme}
+                <CustomSelect isNewUI={isNewUI}
                   className="cs-select ant-custom booking-input"
                   showSearch
                   filterOption={false}

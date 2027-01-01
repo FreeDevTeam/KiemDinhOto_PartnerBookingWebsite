@@ -280,7 +280,8 @@
   }
 }
 
-[data-theme='BIDV'] {
+[data-theme='BIDV'],
+[data-theme='VNPT'] {
   .licensePlate-tag {
     border-radius: var(--button-radius, 9999px);
   }
@@ -302,13 +303,13 @@
     box-shadow: none;
 
     &-href {
-      color: #00453c !important;
+      color: var(--primary-color, #00453c) !important;
     }
 
     &-info {
       padding-bottom: var(--item-gap, 12px);
       margin-bottom: var(--item-gap, 12px);
-      border-color: #E6EBEB; // Chỉnh màu viền nhạt hơn cho theme BIDV nếu cần
+      border-color: var(--card-divider-color, #E6EBEB); // Chỉnh màu viền nhạt hơn cho theme BIDV nếu cần
 
       .mt-2 {
         margin-top: var(--item-gap, 12px) !important;

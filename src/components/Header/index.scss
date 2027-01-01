@@ -89,7 +89,8 @@
   }
 }
 
-body[data-theme='BIDV'] {
+body[data-theme='BIDV'],
+body[data-theme='VNPT'] {
   .Header_fixed {
     justify-content: flex-start;
     gap: 12px;
